@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "execution": "trusted-worker",
   "id": "mac-mem-watch",
-  "name": "orca-hardfire",
-  "version": "0.1.2",
+  "name": "Hardfire for Orca",
+  "version": "0.1.3",
   "description": "Running multiple agents on a Mac? Check memory pressure, swap and CPU in Orca’s Chinese panel to spot busy apps.",
   "engines": {
     "orca": ">=1.4.320"
@@ -21,13 +21,13 @@
     "commands": [
       {
         "id": "mac-mem-watch.openPanel",
-        "title": "打开 orca-hardfire 监控面板"
+        "title": "打开 Hardfire for Orca 监控面板"
       }
     ],
     "panels": [
       {
         "id": "memory-panel",
-        "title": "orca-hardfire",
+        "title": "Hardfire for Orca",
         "icon": "layers",
         "ui": "html",
         "entry": "panel.html"
@@ -47,13 +47,13 @@
   "icon": "assets/icon.png",
   "cover": {
     "path": "assets/cover.png",
-    "alt": "Hardfire 0.1.2 for Mac with a synthetic activity mark"
+    "alt": "Hardfire 0.1.3 for Mac with a synthetic activity mark"
   },
   "screenshots": [
     {
       "path": "assets/preview.png",
       "alt": "Illustrated memory and CPU trends with fictional values",
-      "caption": "Synthetic preview · 合成示意 · 0.1.2"
+      "caption": "Synthetic preview · 合成示意 · 0.1.3"
     }
   ]
 }

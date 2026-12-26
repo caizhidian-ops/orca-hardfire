@@ -1,4 +1,4 @@
-# orca-hardfire 0.1.2
+# Hardfire for Orca 0.1.3
 
 [English](README.md) · [变更记录](CHANGELOG.md) · [MIT](LICENSE)
 
@@ -10,7 +10,7 @@
 
 *My hard drive is on fire.*
 
-这就是 **orca-hardfire** 名字的由来。下次 Mac 卡住时，不用逐个关掉正在干活的 Agent。打开 Orca 侧栏，点一下刚才的峰值，看看当时是 Codex、浏览器，还是别的应用占得多。
+这就是 **Hardfire for Orca** 名字的由来。下次 Mac 卡住时，不用逐个关掉正在干活的 Agent。打开 Orca 侧栏，点一下刚才的峰值，看看当时是 Codex、浏览器，还是别的应用占得多。
 
 先看整机内存压力和交换空间，再对照峰值附近的进程内存与 CPU 排名。交换空间是整机数据，不能据此判断某个应用用了多少。
 
@@ -22,7 +22,7 @@ caizhidian-ops 独立制作的 Orca 社区插件，与 Orca、Apple 官方无隶
 
 1. 需要开启插件的 macOS 宿主、系统自带工具和 Orca ≥1.4.320。其他系统没有 Mac 指标。源码直接运行，只用 Node 内置模块，无需构建、装包或另装守护。干净 Mac、多窗口、实际升级尚未实测。
 2. 先停用旧副本，备份需要的状态并保留可信旧版源码。宿主有仓库读取权限时，将 `orca plugin install caizhidian-ops/orca-hardfire@<commit>` 的占位符替换为核过的完整提交号。核对来源、内容哈希和权限后按 Orca 提示决定是否批准。
-3. 用侧栏 **orca-hardfire** 或底栏内存项打开。原生打开失败时，备用命令调用本机 Orca CLI，按清单中的发布者和插件 ID 打开面板，缺少有效发布者时使用 `local`。失败时可手选侧栏。当前发布者对应的手动命令为 `orca plugin open caizhidian-ops.mac-mem-watch --panel memory-panel`。
+3. 用侧栏 **Hardfire for Orca** 或底栏内存项打开。原生打开失败时，备用命令调用本机 Orca CLI，按清单中的发布者和插件 ID 打开面板，缺少有效发布者时使用 `local`。失败时可手选侧栏。当前发布者对应的手动命令为 `orca plugin open caizhidian-ops.mac-mem-watch --panel memory-panel`。
 4. 停止时在插件设置停用。回退时先停新版，必要时移除，再按原来源和身份恢复旧版，重新核权。移除可能丢状态，不保证降级可读或自动迁移。
 
 旧版无发布者文件夹使用 `local.mac-mem-watch`。新版 Git 来源按仓库所有者确定身份，清单也声明同名发布者，文件夹也可能采用新版身份。跨身份不共享批准、设置、历史、告警冷却和回执。并存可能重复采样、命令冲突或重复通知。同一身份内旧独立告警配置也可能迁入静默模式。
