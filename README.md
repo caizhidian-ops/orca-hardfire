@@ -1,4 +1,4 @@
-# orca-hardfire 0.1.2
+# Hardfire for Orca 0.1.3
 
 [简体中文](README_ZH.md) · [Changes](CHANGELOG.md) · [MIT](LICENSE)
 
@@ -10,7 +10,7 @@ RAM is running low. Swap is climbing.
 
 *My hard drive is on fire.*
 
-That’s how **orca-hardfire** got its name. Before you start closing agents mid-task, open the Orca sidebar and select a spike. See whether Codex, your browser, or another app was using the most memory or CPU at that moment.
+That’s how **Hardfire for Orca** got its name. Before you start closing agents mid-task, open the Orca sidebar and select a spike. See whether Codex, your browser, or another app was using the most memory or CPU at that moment.
 
 Check memory pressure and swap, then compare process memory and CPU rankings around the spike. Swap is a Mac-wide total. It cannot tell you how much each app used.
 
@@ -23,7 +23,7 @@ Independent community plugin by caizhidian-ops for Orca on macOS. Chinese UI. Se
 Use Orca ≥1.4.320 on a Mac with plugins enabled and the standard system tools. This source runs directly with Node built-ins. No build, package install or separate daemon required. Other hosts cannot report Mac metrics. Data describes the machine running the worker. Real Mac behavior, multiple windows and upgrades remain unverified.
 
 1. Disable older copies first. Review the files at a trusted commit. With repository access, use `orca plugin install caizhidian-ops/orca-hardfire@<commit>` replacing the placeholder with the full commit. Check the publisher, hash and grants before following Orca’s approval prompt. The host must have repository access.
-2. Open **orca-hardfire** in the sidebar or use the memory status item. If native opening fails, the bundled fallback calls the local Orca CLI using the manifest publisher and plugin ID (with `local` for a missing or invalid publisher). If that fails, use the sidebar. For this publisher, the manual command is `orca plugin open caizhidian-ops.mac-mem-watch --panel memory-panel`.
+2. Open **Hardfire for Orca** in the sidebar or use the memory status item. If native opening fails, the bundled fallback calls the local Orca CLI using the manifest publisher and plugin ID (with `local` for a missing or invalid publisher). If that fails, use the sidebar. For this publisher, the manual command is `orca plugin open caizhidian-ops.mac-mem-watch --panel memory-panel`.
 3. To stop, disable the plugin in plugin settings. For rollback, keep a trusted prior source and backup first. Disable the new copy, remove it if necessary, then restore the previous source under its original identity and review access again. Removal may lose state. No automatic downgrade, transfer or merge.
 
 Old folders without a publisher use `local.mac-mem-watch`. This version declares `caizhidian-ops` and the Git owner determines the same key. Even folder installs can use the new key. Approvals, history, settings, cooldowns and receipts are separate across keys. Running both risks duplicate probes, competing commands and repeated notices. The old namespace cannot suppress new notices. Older independent settings can migrate to silent mode within a key.
