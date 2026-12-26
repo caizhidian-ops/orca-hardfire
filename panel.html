@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>orca-hardfire</title>
+  <link rel="stylesheet" href="./panel.css" />
+</head>
+<body>
+  <main
+    id="app"
+    class="mempulse-app"
+    data-agent-plugin="mac-mem-watch"
+    data-agent-name="orca-hardfire"
+    data-agent-version="0.1.2"
+    data-agent-severity="unknown"
+    data-agent-stale="false"
+    data-agent-paused="false"
+    data-chart-type="line"
+    data-locked="false"
+    data-expanded-cat=""
+    data-expanded-cpu-cat=""
+  >
+    <!-- Top Identity & Sample Freshness Strip -->
+    <div id="meta-bar" class="mp-meta-bar" role="banner" aria-label="本机标识与采样时效">
+      <div class="meta-left">
+        <span class="brand-chip">orca-hardfire</span>
+        <button id="host-name" class="host-name" type="button" aria-expanded="false" aria-controls="host-full-popover" title="本机电脑名（点击或回车查看完整名称）">本机未知</button>
+      </div>
+      <div class="meta-right">
+        <span id="sample-age" class="sample-age" data-last-valid-ts="" title="最后有效采样距今秒数">等待采样</span>
+        <button id="btn-theme-toggle" class="theme-btn" type="button" aria-label="切换浅色或深色主题" title="切换浅色 / 深色">深色</button>
+      </div>
+    </div>
+    <div id="host-full-popover" class="host-full-popover" role="region" aria-label="完整本机电脑名" hidden></div>
+
+    <div class="mp-columns">
+      <!-- Column A: Memory Telemetry (Strictly Separated from CPU) -->
+      <div id="mem-column" class="mp-column" aria-label="内存监控">
+        <!-- Zone 1: Memory Hero -->
+        <header id="hero-card" class="mp-card hero-card">
+          <div class="hero-kicker-row">
+            <span class="kicker-label">物理内存</span>
+            <span id="swap-hint" class="swap-hint" hidden></span>
+          </div>
+          <div class="hero-row">
+            <div class="hero-left">
+              <strong id="hero-pct" class="hero-pct">--%</strong>
+              <span id="hero-phys-ratio" class="hero-gb">等待采样</span>
+            </div>
+            <div class="hero-right">
+              <div id="status-pill" class="status-pill neutral">
+                <span id="status-dot" class="dot neutral"></span>
+                <span id="status-label">初始化</span>
+              </div>
+            </div>
+          </div>
+          <div class="bar-track" aria-label="物理内存占用比例">
+            <div id="hero-bar-fill" class="bar-fill neutral" style="width:0%"></div>
+          </div>
+        </header>
+
+        <!-- Zone 2: 5-Minute Memory Trend (Curve & Bar Toggle) -->
+        <section id="chart-card" class="mp-card chart-card" aria-label="近 5 分钟内存趋势">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-title">近 5 分钟内存</span>
+              <span id="trend-delta" class="trend-meta-pill flat" hidden>0.0%</span>
+              <span id="trend-peak" class="peak-caption">峰 --%</span>
+              <button id="btn-back-now" class="back-btn" type="button" hidden>回到现在</button>
+            </div>
+            <div class="segmented" role="group" aria-label="图表样式">
+              <button id="btn-chart-line" class="seg-btn active" data-chart="line" type="button" aria-pressed="true">曲线</button>
+              <button id="btn-chart-bar" class="seg-btn" data-chart="bar" type="button" aria-pressed="false">柱状</button>
+            </div>
+          </div>
+          <div id="chart-box" class="chart-box">
+            <svg id="intraday-svg" class="chart-svg" tabindex="0" role="img" aria-label="近 5 分钟物理内存占用趋势图"></svg>
+            <div id="cursor-tip" class="cursor-tip" hidden>
+              <span id="tip-pct" class="tip-pct">--%</span>
+              <span id="tip-diff" class="tip-diff">0%</span>
+              <span id="tip-time" class="tip-time">--:--:--</span>
+              <span id="tip-lock" class="tip-lock" hidden>已锁定</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Zone 3: Memory Attribution Ranking -->
+        <section id="rss-card" class="mp-card rss-card" aria-label="进程内存占用分布">
+          <div class="card-head">
+            <span class="card-title">内存占用分布</span>
+            <span id="attr-sub" class="card-sub">比例 · 较前变化</span>
+          </div>
+          <div id="share-bar" class="share-bar" aria-label="内存各类别占比色条"></div>
+          <div id="rss-missing-state" class="rss-missing-state" hidden></div>
+          <ul id="rss-bars" class="attr-list"></ul>
+        </section>
+      </div>
+
+      <!-- Column B: Whole-Machine CPU via os.cpus().times Delta & Independent Process Ranking -->
+      <div id="cpu-column" class="mp-column" aria-label="CPU 监控">
+        <!-- CPU Zone 1: Whole-Machine CPU Hero (os.cpus().times cumulative delta) -->
+        <section id="cpu-hero-card" class="mp-card hero-card">
+          <div class="hero-kicker-row">
+            <span class="kicker-label">整机 CPU（核时差）</span>
+            <span id="cpu-raw-hint" class="swap-hint" hidden></span>
+          </div>
+          <div class="hero-row">
+            <div class="hero-left">
+              <strong id="cpu-hero-pct" class="hero-pct">--%</strong>
+              <span id="cpu-core-meta" class="hero-gb">等待相邻快照</span>
+            </div>
+            <div class="hero-right">
+              <div id="cpu-status-pill" class="status-pill neutral">
+                <span id="cpu-status-dot" class="dot neutral"></span>
+                <span id="cpu-status-label">缺数</span>
+              </div>
+            </div>
+          </div>
+          <div class="bar-track" aria-label="整机 CPU 核时差占比">
+            <div id="cpu-bar-fill" class="bar-fill neutral" style="width:0%"></div>
+          </div>
+        </section>
+
+        <!-- CPU Zone 2: Synchronized 5-Minute Whole-Machine CPU Trend -->
+        <section id="cpu-chart-card" class="mp-card chart-card" aria-label="近 5 分钟 CPU 趋势">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-title">近 5 分钟 CPU</span>
+              <span id="cpu-trend-delta" class="trend-meta-pill flat" hidden>0.0%</span>
+              <span id="cpu-trend-peak" class="peak-caption">峰 --%</span>
+              <button id="cpu-btn-back-now" class="back-btn" type="button" hidden>回到现在</button>
+            </div>
+            <span class="unit-badge">os.cpus() 累计差</span>
+          </div>
+          <div id="cpu-chart-box" class="chart-box">
+            <svg id="cpu-intraday-svg" class="chart-svg" tabindex="0" role="img" aria-label="近 5 分钟整机 CPU 核时差趋势图"></svg>
+            <div id="cpu-cursor-tip" class="cursor-tip" hidden>
+              <span id="cpu-tip-pct" class="tip-pct">--%</span>
+              <span id="cpu-tip-diff" class="tip-diff">0%</span>
+              <span id="cpu-tip-time" class="tip-time">--:--:--</span>
+              <span id="cpu-tip-lock" class="tip-lock" hidden>已锁定</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CPU Zone 3: Independent Per-Core Normalized Process CPU Ranking -->
+        <section id="cpu-attr-card" class="mp-card rss-card" aria-label="CPU 进程占用排行">
+          <div class="card-head">
+            <span class="card-title">CPU 进程排行</span>
+            <span id="cpu-attr-sub" class="card-sub">按核归一估算 · 较前变化</span>
+          </div>
+          <div id="cpu-method-note" class="cpu-method-note">按 ps %CPU / 核数独立估算，与整机 os.cpus() 采样窗口可能不同，不硬凑相等</div>
+          <div id="cpu-share-bar" class="share-bar" aria-label="CPU 进程估算占比色条"></div>
+          <div id="cpu-missing-state" class="rss-missing-state" hidden></div>
+          <ul id="cpu-bars" class="attr-list"></ul>
+        </section>
+      </div>
+    </div>
+
+    <script type="application/json" id="agent-readable-state">{}</script>
+  </main>
+
+  <script src="./panel.js"></script>
+</body>
+</html>

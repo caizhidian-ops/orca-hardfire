@@ -1,0 +1,59 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "mac-mem-watch",
+  "name": "orca-hardfire",
+  "version": "0.1.2",
+  "description": "Independent macOS memory and CPU monitor with a Chinese panel. Local sampling, no automatic alerts by default.",
+  "engines": {
+    "orca": ">=1.4.320"
+  },
+  "main": "main.mjs",
+  "capabilities": [
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "mac-mem-watch.openPanel",
+        "title": "打开 orca-hardfire 监控面板"
+      }
+    ],
+    "panels": [
+      {
+        "id": "memory-panel",
+        "title": "orca-hardfire",
+        "icon": "layers",
+        "ui": "html",
+        "entry": "panel.html"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "memory",
+        "text": "内存",
+        "icon": "layers",
+        "command": "mac-mem-watch.openPanel"
+      }
+    ]
+  },
+  "publisher": "caizhidian-ops",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Hardfire 0.1.2 for Mac with a synthetic activity mark"
+  },
+  "screenshots": [
+    {
+      "path": "assets/preview.png",
+      "alt": "Illustrated memory and CPU trends with fictional values",
+      "caption": "Synthetic preview · 合成示意 · 0.1.2"
+    }
+  ]
+}
