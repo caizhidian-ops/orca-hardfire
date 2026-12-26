@@ -4,7 +4,7 @@
   "id": "mac-mem-watch",
   "name": "orca-hardfire",
   "version": "0.1.2",
-  "description": "Independent macOS memory and CPU monitor with a Chinese panel. Local sampling, no automatic alerts by default.",
+  "description": "Running multiple agents on a Mac? Check memory pressure, swap and CPU in Orca’s Chinese panel to spot busy apps.",
   "engines": {
     "orca": ">=1.4.320"
   },

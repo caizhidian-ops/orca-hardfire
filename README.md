@@ -2,7 +2,19 @@
 
 [简体中文](README_ZH.md) · [Changes](CHANGELOG.md) · [MIT](LICENSE)
 
-Independent community plugin by caizhidian-ops for Orca on macOS. Chinese UI. See local memory pressure, estimated physical usage, swap, CPU trends and process groups. **No automatic desktop alerts by default.** No companion service is required for local readings. No affiliation with Orca or Apple.
+## Can your Mac handle one more agent?
+
+One agent is writing code. Another is running tests. A third has a browser open to check the results. You finish typing the next prompt, but the cursor is still halfway across the line.
+
+RAM is running low. Swap is climbing.
+
+*My hard drive is on fire.*
+
+That’s how **orca-hardfire** got its name. Before you start closing agents mid-task, open the Orca sidebar and select a spike. See whether Codex, your browser, or another app was using the most memory or CPU at that moment.
+
+Check memory pressure and swap, then compare process memory and CPU rankings around the spike. Swap is a Mac-wide total. It cannot tell you how much each app used.
+
+Independent community plugin by caizhidian-ops for Orca on macOS. Chinese UI. See local memory pressure, estimated physical usage, swap, CPU trends and process groups. **No automatic desktop alerts by default.** Local readings work without a separate guard. No affiliation with Orca or Apple.
 
 ![Synthetic illustration of two trend cards, not a device capture](assets/preview.png)
 
@@ -11,7 +23,7 @@ Independent community plugin by caizhidian-ops for Orca on macOS. Chinese UI. Se
 Use Orca ≥1.4.320 on a Mac with plugins enabled and the standard system tools. This source runs directly with Node built-ins. No build, package install or separate daemon required. Other hosts cannot report Mac metrics. Data describes the machine running the worker. Real Mac behavior, multiple windows and upgrades remain unverified.
 
 1. Disable older copies first. Review the files at a trusted commit. With repository access, use `orca plugin install caizhidian-ops/orca-hardfire@<commit>` replacing the placeholder with the full commit. Check the publisher, hash and grants before following Orca’s approval prompt. The host must have repository access.
-2. Open **orca-hardfire** in the sidebar or use the memory status item. If native opening fails, the bundled fallback calls the local Orca CLI for the old key and may fail or open an older copy. Select the sidebar manually or run `orca plugin open caizhidian-ops.mac-mem-watch --panel memory-panel`.
+2. Open **orca-hardfire** in the sidebar or use the memory status item. If native opening fails, the bundled fallback calls the local Orca CLI using the manifest publisher and plugin ID (with `local` for a missing or invalid publisher). If that fails, use the sidebar. For this publisher, the manual command is `orca plugin open caizhidian-ops.mac-mem-watch --panel memory-panel`.
 3. To stop, disable the plugin in plugin settings. For rollback, keep a trusted prior source and backup first. Disable the new copy, remove it if necessary, then restore the previous source under its original identity and review access again. Removal may lose state. No automatic downgrade, transfer or merge.
 
 Old folders without a publisher use `local.mac-mem-watch`. This version declares `caizhidian-ops` and the Git owner determines the same key. Even folder installs can use the new key. Approvals, history, settings, cooldowns and receipts are separate across keys. Running both risks duplicate probes, competing commands and repeated notices. The old namespace cannot suppress new notices. Older independent settings can migrate to silent mode within a key.
@@ -32,5 +44,7 @@ Local plugin storage includes settings, recent sample summaries, daily aggregate
 ## Integration limits
 
 Only allow trusted configuration callers. Stored flags control guard reads and independent sending. General configuration updates do not enforce the same duplicate-sender confirmation as the dedicated coordination handler. A configuration change can immediately trigger a log read. A separately enabled local sender can duplicate external alerts. Its default cooldown is ten minutes, with escalation exceptions and hourly caps. Do not rely on cross-sender deduplication. Sampling uses the host time zone and the fallback CLI inherits the worker environment.
+
+Guard log authorization accepts only booleans. Revoking through either settings API preserves merged history and discards late results from earlier reads. System reads and writes already submitted may finish. **If saving a revocation fails, reads stop for this session, but the old permission may return on restart.** The API reports the failure and warning. The regular panel shows no warning. Callers should check `ok` and `persisted` and retry a failed save until confirmed.
 
 Large lists are partial (up to six instances per category, five children per instance, 24 roots and 90 tree nodes). Commands may time out after 2.5 seconds or exceed a 2 MiB buffer. The first CPU indication may say missing while a baseline is forming.
